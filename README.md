@@ -1,6 +1,24 @@
+<div align="center">
+
 # MD Reader
 
-一个轻量级、高性能的 Markdown 阅读与编辑器，基于 Tauri 构建，专注于提供流畅的 Markdown 预览体验。
+**轻量级 Markdown 阅读与编辑器 | Lightweight Markdown Reader & Editor**
+
+基于 Tauri 构建，专注于提供流畅的 Markdown 预览体验
+
+*Built with Tauri, focused on delivering a smooth Markdown preview experience*
+
+[![Tauri](https://img.shields.io/badge/Tauri-v2-24C8DB?logo=tauri)](https://tauri.app)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+[English](#english) | [中文](#中文)
+
+</div>
+
+---
+
+<a name="中文"></a>
+# 中文
 
 ## 功能特性
 
@@ -76,66 +94,152 @@
 | `Ctrl + E` | 切换编辑/预览模式 |
 | `Ctrl + W` | 关闭当前文档 |
 
-## 技术栈
+---
 
-- **框架** - [Tauri v2](https://tauri.app/)（Rust + WebView）
-- **前端** - Vanilla TypeScript + Vite
-- **Markdown 渲染** - [marked.js](https://marked.js.org/)
-- **图表渲染** - [Mermaid](https://mermaid.js.org/)
-- **代码高亮** - [PrismJS](https://prismjs.com/)
-- **HTML 过滤** - [DOMPurify](https://github.com/cure53/DOMPurify)
+<a name="english"></a>
+# English
 
-## 开发
+## Features
 
-### 环境要求
+### Core Features
+- **Real-time Preview** - WYSIWYG Markdown rendering with full standard Markdown syntax support
+- **Edit Mode** - Toggle between edit and preview modes for different use cases
+- **Multi-document Tabs** - Top tab bar for managing multiple open files with switch and close support
+- **Single Instance Mode** - Double-clicking a file opens it in a new tab of the existing window, avoiding window clutter
+- **Table of Contents** - Automatically extracts document headings for quick navigation
+- **Recent Files** - Automatically tracks recently opened files for quick access
+
+### Markdown Support
+- Full standard Markdown syntax (headings, lists, tables, code blocks, quotes, etc.)
+- **Mermaid Diagrams** - Support for flowcharts, sequence diagrams, class diagrams, and more
+- **Code Highlighting** - Syntax highlighting for 15+ programming languages (JavaScript, Python, Rust, Go, etc.)
+- **External Links** - Click to open in system browser, safe and convenient
+
+### Theme System
+5 built-in beautiful themes, switch with one click:
+- GitHub Light (default)
+- GitHub Dark
+- One Dark
+- Nord
+- Solarized Dark
+
+### System Integration
+- **Set as Default** - One-click to set MD Reader as the default Markdown file opener
+- **File Monitoring** - Auto-refreshes preview when files are modified by external editors
+- **Drag & Drop** - Support opening Markdown files by dragging them into the window
+
+## Installation
+
+### Method 1: Portable (Recommended)
+1. Download `MD Reader.exe`
+2. Place the file anywhere you want
+3. Double-click to run
+
+### Method 2: Installer
+1. Download `MD Reader_1.0.0_x64-setup.exe`
+2. Run the installer
+3. Follow the wizard to complete installation
+
+## Usage
+
+### Opening Files
+- **Double-click** - Double-click `.md` files in File Explorer to open directly
+- **Open Button** - Click the "Open" button in the toolbar to select a file
+- **Drag & Drop** - Drag Markdown files into the application window
+- **Recent Files** - Click recently opened files in the left sidebar
+
+### Editing & Preview
+- Click the "Edit/Preview" button or press `Ctrl+E` to switch modes
+- Edit content directly in the text box in edit mode
+- View real-time rendering effects in preview mode
+
+### Multi-document Management
+- **New** - `Ctrl+N` or click the "New" button
+- **Switch** - Click top Tab labels to switch documents
+- **Close** - Click `×` on the Tab or press `Ctrl+W`
+- **Duplicate Prevention** - Already opened files won't open again, automatically switch to the corresponding tab
+
+### Saving Files
+- Press `Ctrl+S` to save the current document
+- Unsaved documents will prompt to save when closing
+
+## Keyboard Shortcuts
+
+| Shortcut | Function |
+|----------|----------|
+| `Ctrl + N` | New Document |
+| `Ctrl + O` | Open File |
+| `Ctrl + S` | Save File |
+| `Ctrl + E` | Toggle Edit/Preview Mode |
+| `Ctrl + W` | Close Current Document |
+
+---
+
+## Tech Stack / 技术栈
+
+- **Framework** - [Tauri v2](https://tauri.app/) (Rust + WebView)
+- **Frontend** - Vanilla TypeScript + Vite
+- **Markdown Parser** - [marked.js](https://marked.js.org/)
+- **Diagram Rendering** - [Mermaid](https://mermaid.js.org/)
+- **Code Highlighting** - [PrismJS](https://prismjs.com/)
+- **HTML Sanitization** - [DOMPurify](https://github.com/cure53/DOMPurify)
+
+## Development / 开发
+
+### Requirements / 环境要求
 - [Node.js](https://nodejs.org/) 18+
 - [Rust](https://www.rust-lang.org/) 1.70+
-- [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/)（Windows）
+- [Visual Studio Build Tools](https://visualstudio.microsoft.com/downloads/) (Windows)
 
-### 安装依赖
+### Install Dependencies / 安装依赖
 ```bash
 npm install
 ```
 
-### 开发模式
+### Development Mode / 开发模式
 ```bash
 npm run tauri dev
 ```
 
-### 构建发布版
+### Build Release / 构建发布版
 ```bash
 npm run tauri build
 ```
 
-构建完成后，可执行文件位于 `src-tauri/target/release/MD Reader.exe`
+After building, the executable is located at:
+- Portable: `src-tauri/target/release/MD Reader.exe`
+- Installer: `src-tauri/target/release/bundle/nsis/MD Reader_1.0.0_x64-setup.exe`
 
-## 项目结构
+构建完成后，可执行文件位于：
+- 绿色版：`src-tauri/target/release/MD Reader.exe`
+- 安装包：`src-tauri/target/release/bundle/nsis/MD Reader_1.0.0_x64-setup.exe`
+
+## Project Structure / 项目结构
 
 ```
 mdreader/
-├── src/                    # 前端源代码
-│   ├── main.ts            # 主逻辑
-│   ├── styles.css         # 样式与主题
-│   └── assets/            # 静态资源
-├── src-tauri/             # Tauri/Rust 后端
+├── src/                    # Frontend source code / 前端源代码
+│   ├── main.ts            # Main logic / 主逻辑
+│   ├── styles.css         # Styles & themes / 样式与主题
+│   └── assets/            # Static assets / 静态资源
+├── src-tauri/             # Tauri/Rust backend / Tauri/Rust 后端
 │   ├── src/
-│   │   ├── lib.rs         # 主库
-│   │   └── main.rs        # 入口（含单实例逻辑）
-│   ├── capabilities/      # 权限配置
-│   └── Cargo.toml         # Rust 依赖
-├── index.html             # 主页面
-├── package.json           # Node 依赖
-└── vite.config.ts         # Vite 配置
+│   │   ├── lib.rs         # Main library / 主库
+│   │   └── main.rs        # Entry point with single-instance logic / 入口（含单实例逻辑）
+│   ├── capabilities/      # Permission config / 权限配置
+│   └── Cargo.toml         # Rust dependencies / Rust 依赖
+├── index.html             # Main page / 主页面
+├── package.json           # Node dependencies / Node 依赖
+└── vite.config.ts         # Vite config / Vite 配置
 ```
 
-## 许可证
+## License / 许可证
 
 MIT License
 
-## 致谢
+## Acknowledgments / 致谢
 
-感谢以下开源项目：
-- [Tauri](https://tauri.app/) - 跨平台桌面应用框架
-- [marked](https://marked.js.org/) - Markdown 解析器
-- [Mermaid](https://mermaid.js.org/) - 图表绘制工具
-- [PrismJS](https://prismjs.com/) - 语法高亮库
+- [Tauri](https://tauri.app/) - Cross-platform desktop application framework
+- [marked](https://marked.js.org/) - Markdown parser
+- [Mermaid](https://mermaid.js.org/) - Diagram drawing tool
+- [PrismJS](https://prismjs.com/) - Syntax highlighting library
