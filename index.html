@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD Reader</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body data-theme="github-light">
+    <div class="app">
+      <!-- 工具栏 -->
+      <div class="toolbar">
+        <div class="toolbar-group">
+          <button id="btn-new" title="新建 (Ctrl+N)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            <span>新建</span>
+          </button>
+          <button id="btn-open" title="打开 (Ctrl+O)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <span>打开</span>
+          </button>
+          <button id="btn-save" title="保存 (Ctrl+S)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+              <polyline points="17 21 17 13 7 13 7 21"></polyline>
+              <polyline points="7 3 7 8 15 8"></polyline>
+            </svg>
+            <span>保存</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <button id="btn-mode" title="切换编辑/预览 (Ctrl+E)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span id="mode-text">预览</span>
+          </button>
+        </div>
+
+        <div class="toolbar-group">
+          <div class="theme-dropdown">
+            <button id="btn-theme" title="切换主题">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              <span id="theme-text">GitHub Light</span>
+            </button>
+            <div class="theme-menu" id="theme-menu">
+              <div class="theme-item" data-theme="github-light">GitHub Light</div>
+              <div class="theme-item" data-theme="github-dark">GitHub Dark</div>
+              <div class="theme-item" data-theme="one-dark">One Dark</div>
+              <div class="theme-item" data-theme="nord">Nord</div>
+              <div class="theme-item" data-theme="solarized-dark">Solarized Dark</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-group">
+          <button id="btn-default" title="设为默认 Markdown 打开方式">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+            <span id="default-text">设为默认</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab 栏 -->
+      <div class="tab-bar" id="tab-bar"></div>
+
+      <!-- 主体区域 -->
+      <div class="main">
+        <!-- 侧边栏 -->
+        <div class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+            <h3>目录大纲</h3>
+            <button id="btn-collapse" title="折叠侧边栏">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"></polyline>
+              </svg>
+            </button>
+          </div>
+          <div class="toc" id="toc"></div>
+          <div class="recent-files">
+            <h4>最近打开</h4>
+            <div id="recent-list"></div>
+          </div>
+        </div>
+
+        <!-- 编辑器/预览区域 -->
+        <div class="content" id="content">
+          <textarea id="editor" class="editor" placeholder="在此输入 Markdown 内容..." spellcheck="false"></textarea>
+          <div id="preview" class="preview"></div>
+          <div class="empty-state" id="empty-state">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="16" y1="13" x2="8" y2="13"></line>
+              <line x1="16" y1="17" x2="8" y2="17"></line>
+              <polyline points="10 9 9 9 8 9"></polyline>
+            </svg>
+            <p>拖拽 Markdown 文件到此处打开</p>
+            <p class="hint">或按 Ctrl+O 选择文件</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 状态栏 -->
+      <div class="statusbar">
+        <span id="status-file">未打开文件</span>
+        <span id="status-count">0 字符</span>
+        <span id="status-mode">预览模式</span>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
